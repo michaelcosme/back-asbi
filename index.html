@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">
+            <img src="img/LOGOASBI.png" alt="Logo ASBI" height="120"/>
+        </div>
+        <div class="nav-center">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="#">Serviços Sociais</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </div>
+        <div class="nav-login">
+            <a href="login.php">Login</a>
+        </div>
+    </nav>
+    <div class="container">
+
+        <h1>Seja Bem-vindo</h1>
+        <div class="carousel-row">
+            <div class="carousel-side">
+                <img src="img/imagem4.jpg" alt="Ação Social" class="side-img">
+                <div class="side-caption">25 de Outubro <br>Dia Nacional da Saúde Bucal</div>
+            </div>
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <img src="img/imagem1.jpg" alt="Crianças sorrindo">
+                        <div class="carousel-caption">Alegria das crianças atendidas</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/imagem2.jpg" alt="Dentista atendendo criança">
+                        <div class="carousel-caption">Cuidado odontológico com carinho</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="img/imagem3.jpg" alt="Equipe voluntária">
+                        <div class="carousel-caption">Equipe de voluntários dedicada</div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+                    <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+                </div>
+            </div>
+            <div class="carousel-side">
+                <img src="img/imagem5.jpg" alt="Educação e saúde" class="side-img">
+                <div class="side-caption">saúde para todos</div>
+            </div>
+        </div>
+        <script>
+            let currentSlide = 0;
+            const slides = document.getElementsByClassName('carousel-slide');
+            function showSlide(n) {
+                for (let i = 0; i < slides.length; i++) {
+                    slides[i].classList.remove('active');
+                }
+                slides[n].classList.add('active');
+            }
+            function moveSlide(dir) {
+                currentSlide += dir;
+                if (currentSlide < 0) currentSlide = slides.length - 1;
+                if (currentSlide >= slides.length) currentSlide = 0;
+                showSlide(currentSlide);
+            }
+            showSlide(currentSlide);
+            setInterval(() => moveSlide(1), 5000); // Auto-play
+        </script>
+        <p style="text-align:center;">Esta é uma página da web de exemplo com uma barra de navegação e algum conteúdo.</p>
+
+    </div>
+    <footer>
+            <p>&copy; 2025 Associação da Saúde Bucal Infantil. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
