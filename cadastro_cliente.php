@@ -37,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 
 <div class="form-container">
-    <h2>Cadastro de Cliente</h2>
+    <h2>Cadastro Social</h2>
     <?php if (!empty($feedback['message'])): ?>
         <div class="feedback-message <?php echo $feedback['type']; ?>"><?php echo $feedback['message']; ?></div>
     <?php endif; ?>
